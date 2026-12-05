@@ -1,0 +1,1 @@
+StaleApplicationBatch.scheduleNightly();

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Credit policy thresholds per employment segment. Risk team changes these without touching code.</description>
+    <label>Loan Eligibility Rule</label>
+    <pluralLabel>Loan Eligibility Rules</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

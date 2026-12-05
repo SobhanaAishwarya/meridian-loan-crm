@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <name>Stamp_Verified_On</name>
+        <label>Stamp Verified On</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Verified_On__c</assignToReference>
+            <operator>Assign</operator>
+            <value><elementReference>$Flow.CurrentDate</elementReference></value>
+        </assignmentItems>
+    </assignments>
+    <description>Fast field update (before save): when a document is marked Verified, record the verification date for audit. Before-save is used because it only changes the triggering record, which needs no extra DML.</description>
+    <environments>Default</environments>
+    <interviewLabel>Loan Document - Stamp Verified Date {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Loan Document - Stamp Verified Date</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value><stringValue>LightningFlowBuilder</stringValue></value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value><stringValue>AUTO_LAYOUT_CANVAS</stringValue></value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Stamp_Verified_On</targetReference>
+        </connector>
+        <filterFormula>AND(NOT({!$Setup.Automation_Settings__c.Bypass_Flows__c}), ISPICKVAL({!$Record.Status__c}, &quot;Verified&quot;), OR(ISNEW(), ISCHANGED({!$Record.Status__c})))</filterFormula>
+        <object>Loan_Document__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

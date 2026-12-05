@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Disburse_Only_After_Approval</fullName>
+    <active>true</active>
+    <description>Stops money leaving the bank without an approval.</description>
+    <errorConditionFormula>AND(NOT($Setup.Automation_Settings__c.Bypass_Validation_Rules__c), ISCHANGED(Stage__c), ISPICKVAL(Stage__c, &quot;Disbursed&quot;), NOT(ISPICKVAL(PRIORVALUE(Stage__c), &quot;Approved&quot;)))</errorConditionFormula>
+    <errorDisplayField>Stage__c</errorDisplayField>
+    <errorMessage>A loan can be disbursed only after it is Approved.</errorMessage>
+</ValidationRule>

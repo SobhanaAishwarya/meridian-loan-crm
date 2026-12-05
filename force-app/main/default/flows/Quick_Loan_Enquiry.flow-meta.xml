@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <name>Use_Existing_Applicant</name>
+        <label>Use Existing Applicant</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varApplicantId</assignToReference>
+            <operator>Assign</operator>
+            <value><elementReference>Get_Existing_Applicant.Id</elementReference></value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loan_Details</targetReference>
+        </connector>
+    </assignments>
+    <choices>
+        <name>Choice_Salaried</name>
+        <choiceText>Salaried</choiceText>
+        <dataType>String</dataType>
+        <value><stringValue>Salaried</stringValue></value>
+    </choices>
+    <choices>
+        <name>Choice_Self_Employed</name>
+        <choiceText>Self-Employed / Business</choiceText>
+        <dataType>String</dataType>
+        <value><stringValue>Self_Employed</stringValue></value>
+    </choices>
+    <decisions>
+        <name>Applicant_Already_Exists</name>
+        <label>Applicant Already Exists?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Get_Record_Type</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>New Customer</defaultConnectorLabel>
+        <rules>
+            <name>Existing_Customer</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Existing_Applicant.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue><booleanValue>false</booleanValue></rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Use_Existing_Applicant</targetReference>
+            </connector>
+            <label>Existing Customer (same PAN)</label>
+        </rules>
+    </decisions>
+    <description>Walk-in enquiry at the branch: capture the customer and the loan they want in two screens. Re-uses the existing applicant when the PAN is already on file (no duplicates) and creates a Draft application.</description>
+    <dynamicChoiceSets>
+        <name>Active_Loan_Products</name>
+        <dataType>String</dataType>
+        <displayField>Name</displayField>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Active__c</field>
+            <operator>EqualTo</operator>
+            <value><booleanValue>true</booleanValue></value>
+        </filters>
+        <object>Loan_Product__c</object>
+        <sortField>Name</sortField>
+        <sortOrder>Asc</sortOrder>
+        <valueField>Id</valueField>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <name>Branch_Values</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+        <object xsi:nil="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+        <picklistField>Branch__c</picklistField>
+        <picklistObject>Loan_Application__c</picklistObject>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <name>Purpose_Values</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+        <object xsi:nil="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+        <picklistField>Purpose__c</picklistField>
+        <picklistObject>Loan_Application__c</picklistObject>
+    </dynamicChoiceSets>
+    <environments>Default</environments>
+    <interviewLabel>Quick Loan Enquiry {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Quick Loan Enquiry</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value><stringValue>LightningFlowBuilder</stringValue></value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value><stringValue>AUTO_LAYOUT_CANVAS</stringValue></value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordCreates>
+        <name>Create_Applicant</name>
+        <label>Create Applicant</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignRecordIdToReference>varApplicantId</assignRecordIdToReference>
+        <connector>
+            <targetReference>Loan_Details</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Error_Screen</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Business_Name__c</field>
+            <value><elementReference>Business_Name</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Date_of_Birth__c</field>
+            <value><elementReference>Date_of_Birth</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Email__c</field>
+            <value><elementReference>Email</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Employer_Name__c</field>
+            <value><elementReference>Employer_Name</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Mobile__c</field>
+            <value><elementReference>Mobile</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Monthly_Income__c</field>
+            <value><elementReference>Monthly_Income</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value><elementReference>Applicant_Name</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PAN__c</field>
+            <value><elementReference>PAN</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value><elementReference>Get_Record_Type.Id</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Years_In_Business__c</field>
+            <value><elementReference>Years_In_Business</elementReference></value>
+        </inputAssignments>
+        <object>Applicant__c</object>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Loan_Application</name>
+        <label>Create Loan Application</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignRecordIdToReference>varApplicationId</assignRecordIdToReference>
+        <connector>
+            <targetReference>Get_Created_Application</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Error_Screen</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Applicant__c</field>
+            <value><elementReference>varApplicantId</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Branch__c</field>
+            <value><elementReference>Branch</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Loan_Amount__c</field>
+            <value><elementReference>Loan_Amount</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Loan_Product__c</field>
+            <value><elementReference>Loan_Product</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Purpose__c</field>
+            <value><elementReference>Purpose</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Stage__c</field>
+            <value><stringValue>Draft</stringValue></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Tenure_Months__c</field>
+            <value><elementReference>Tenure</elementReference></value>
+        </inputAssignments>
+        <object>Loan_Application__c</object>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_Created_Application</name>
+        <label>Get Created Application</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Success_Screen</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value><elementReference>varApplicationId</elementReference></value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Loan_Application__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Existing_Applicant</name>
+        <label>Get Existing Applicant</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Applicant_Already_Exists</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>PAN__c</field>
+            <operator>EqualTo</operator>
+            <value><elementReference>PAN</elementReference></value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Applicant__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Record_Type</name>
+        <label>Get Applicant Record Type</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Create_Applicant</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value><stringValue>Applicant__c</stringValue></value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value><elementReference>Employment_Type</elementReference></value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <screens>
+        <name>Applicant_Details</name>
+        <label>Applicant Details</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>false</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Get_Existing_Applicant</targetReference>
+        </connector>
+        <fields>
+            <name>Applicant_Intro</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;Step 1 of 2: Customer details.&lt;/strong&gt; If the PAN is already on file, the existing customer record is reused.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Applicant_Name</name>
+            <dataType>String</dataType>
+            <fieldText>Full Name (as on PAN)</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>PAN</name>
+            <dataType>String</dataType>
+            <fieldText>PAN Number</fieldText>
+            <fieldType>InputField</fieldType>
+            <helpText>&lt;p&gt;10 characters, e.g. ABCDE1234F&lt;/p&gt;</helpText>
+            <isRequired>true</isRequired>
+            <validationRule>
+                <errorMessage>&lt;p&gt;Enter a valid PAN in capital letters, e.g. ABCDE1234F.&lt;/p&gt;</errorMessage>
+                <formulaExpression>REGEX({!PAN}, &quot;[A-Z]{5}[0-9]{4}[A-Z]{1}&quot;)</formulaExpression>
+            </validationRule>
+        </fields>
+        <fields>
+            <name>Mobile</name>
+            <dataType>String</dataType>
+            <fieldText>Mobile Number</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+            <validationRule>
+                <errorMessage>&lt;p&gt;Enter a 10-digit mobile number starting with 6, 7, 8 or 9.&lt;/p&gt;</errorMessage>
+                <formulaExpression>REGEX({!Mobile}, &quot;[6-9][0-9]{9}&quot;)</formulaExpression>
+            </validationRule>
+        </fields>
+        <fields>
+            <name>Email</name>
+            <dataType>String</dataType>
+            <fieldText>Email</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>false</isRequired>
+        </fields>
+        <fields>
+            <name>Date_of_Birth</name>
+            <dataType>Date</dataType>
+            <fieldText>Date of Birth</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+            <validationRule>
+                <errorMessage>&lt;p&gt;The customer must be at least 18 years old.&lt;/p&gt;</errorMessage>
+                <formulaExpression>{!Date_of_Birth} &lt;= ADDMONTHS(TODAY(), -216)</formulaExpression>
+            </validationRule>
+        </fields>
+        <fields>
+            <name>Employment_Type</name>
+            <choiceReferences>Choice_Salaried</choiceReferences>
+            <choiceReferences>Choice_Self_Employed</choiceReferences>
+            <dataType>String</dataType>
+            <defaultSelectedChoiceReference>Choice_Salaried</defaultSelectedChoiceReference>
+            <fieldText>Employment Type</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Employer_Name</name>
+            <dataType>String</dataType>
+            <fieldText>Employer Name</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Employment_Type</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue><stringValue>Salaried</stringValue></rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>Business_Name</name>
+            <dataType>String</dataType>
+            <fieldText>Business Name</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Employment_Type</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue><stringValue>Self_Employed</stringValue></rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>Years_In_Business</name>
+            <dataType>Number</dataType>
+            <fieldText>Years in Business</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+            <scale>0</scale>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Employment_Type</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue><stringValue>Self_Employed</stringValue></rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>Monthly_Income</name>
+            <dataType>Currency</dataType>
+            <fieldText>Net Monthly Income (₹)</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+            <scale>0</scale>
+            <validationRule>
+                <errorMessage>&lt;p&gt;Monthly income must be greater than zero.&lt;/p&gt;</errorMessage>
+                <formulaExpression>{!Monthly_Income} &gt; 0</formulaExpression>
+            </validationRule>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Error_Screen</name>
+        <label>Something Went Wrong</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Error_Message</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(186, 5, 23);&quot;&gt;We could not save this enquiry.&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Please check the details with the customer and try again. If the problem continues, share this message with your administrator:&lt;/p&gt;&lt;p&gt;&lt;em&gt;{!$Flow.FaultMessage}&lt;/em&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Loan_Details</name>
+        <label>Loan Details</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>false</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Create_Loan_Application</targetReference>
+        </connector>
+        <fields>
+            <name>Loan_Intro</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;Step 2 of 2: Loan requirement.&lt;/strong&gt; Eligibility is calculated automatically when you save.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Loan_Product</name>
+            <choiceReferences>Active_Loan_Products</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Loan Product</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Loan_Amount</name>
+            <dataType>Currency</dataType>
+            <fieldText>Loan Amount (₹)</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+            <scale>0</scale>
+        </fields>
+        <fields>
+            <name>Tenure</name>
+            <dataType>Number</dataType>
+            <fieldText>Tenure (months)</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+            <scale>0</scale>
+            <validationRule>
+                <errorMessage>&lt;p&gt;Tenure must be between 6 and 84 months.&lt;/p&gt;</errorMessage>
+                <formulaExpression>AND({!Tenure} &gt;= 6, {!Tenure} &lt;= 84)</formulaExpression>
+            </validationRule>
+        </fields>
+        <fields>
+            <name>Purpose</name>
+            <choiceReferences>Purpose_Values</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Purpose of Loan</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isRequired>false</isRequired>
+        </fields>
+        <fields>
+            <name>Branch</name>
+            <choiceReferences>Branch_Values</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Branch</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Success_Screen</name>
+        <label>Application Created</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Success_Message</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(46, 132, 74);&quot;&gt;Application {!Get_Created_Application.Name} created as Draft.&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Eligibility: &lt;strong&gt;{!Get_Created_Application.Eligibility_Status__c}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Monthly EMI: ₹{!Get_Created_Application.EMI__c}&lt;/p&gt;&lt;p&gt;Next step: move the application to &lt;em&gt;Documents Pending&lt;/em&gt; to generate the document checklist.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Applicant_Details</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>varApplicantId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varApplicationId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Applicant__c</fullName>
+    <label>Primary Applicant</label>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <referenceTo>Applicant__c</referenceTo>
+    <relationshipLabel>Loan Applications</relationshipLabel>
+    <relationshipName>Loan_Applications</relationshipName>
+    <required>true</required>
+    <type>Lookup</type>
+</CustomField>

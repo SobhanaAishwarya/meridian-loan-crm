@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Disbursement_Date_Required</fullName>
+    <active>true</active>
+    <description>Needed for EMI schedule start.</description>
+    <errorConditionFormula>AND(NOT($Setup.Automation_Settings__c.Bypass_Validation_Rules__c), ISPICKVAL(Stage__c, &quot;Disbursed&quot;), ISBLANK(Disbursement_Date__c))</errorConditionFormula>
+    <errorDisplayField>Disbursement_Date__c</errorDisplayField>
+    <errorMessage>Enter the Disbursement Date when marking the loan Disbursed.</errorMessage>
+</ValidationRule>

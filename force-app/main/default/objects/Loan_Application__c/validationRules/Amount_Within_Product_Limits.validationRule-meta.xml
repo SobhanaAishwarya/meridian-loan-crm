@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Amount_Within_Product_Limits</fullName>
+    <active>true</active>
+    <description>Prevents offers outside the product's approved range.</description>
+    <errorConditionFormula>AND(NOT($Setup.Automation_Settings__c.Bypass_Validation_Rules__c), NOT(ISBLANK(Loan_Product__c)), OR(Loan_Amount__c &lt; Loan_Product__r.Min_Amount__c, Loan_Amount__c &gt; Loan_Product__r.Max_Amount__c))</errorConditionFormula>
+    <errorDisplayField>Loan_Amount__c</errorDisplayField>
+    <errorMessage>Loan amount must be within the limits of the selected product.</errorMessage>
+</ValidationRule>

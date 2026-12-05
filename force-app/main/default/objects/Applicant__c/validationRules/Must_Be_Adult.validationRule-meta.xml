@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Must_Be_Adult</fullName>
+    <active>true</active>
+    <description>Legal minimum age to enter a contract.</description>
+    <errorConditionFormula>AND(NOT($Setup.Automation_Settings__c.Bypass_Validation_Rules__c), NOT(ISBLANK(Date_of_Birth__c)), Date_of_Birth__c &gt; ADDMONTHS(TODAY(), -216))</errorConditionFormula>
+    <errorDisplayField>Date_of_Birth__c</errorDisplayField>
+    <errorMessage>The applicant must be at least 18 years old to sign a loan agreement.</errorMessage>
+</ValidationRule>

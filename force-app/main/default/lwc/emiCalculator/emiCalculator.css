@@ -1,0 +1,33 @@
+.tile {
+    border: 1px solid #e5e5e5;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: #fafaf9;
+}
+.tile_primary {
+    background: #eef4ff;
+    border-color: #0b5cab;
+}
+.tile-label {
+    font-size: 0.75rem;
+    color: #706e6b;
+}
+.tile-value {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #032d60;
+}
+.track {
+    height: 0.5rem;
+    border-radius: 0.25rem;
+    background: #ecebea;
+    overflow: hidden;
+}
+.bar {
+    height: 100%;
+    border-radius: 0.25rem;
+    transition: width 0.2s ease;
+}
+.bar_green { background: #2e844a; }
+.bar_amber { background: #dd7a01; }
+.bar_red { background: #ba0517; }

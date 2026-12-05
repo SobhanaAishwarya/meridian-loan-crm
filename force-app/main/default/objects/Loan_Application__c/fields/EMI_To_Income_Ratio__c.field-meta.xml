@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EMI_To_Income_Ratio__c</fullName>
+    <label>EMI to Income Ratio</label>
+    <inlineHelpText>Share of the applicant's monthly income that goes to this EMI. Banks cap this (FOIR) to avoid over-borrowing.</inlineHelpText>
+    <formula>IF(OR(ISBLANK(Applicant__r.Monthly_Income__c), Applicant__r.Monthly_Income__c = 0), 0, EMI__c / Applicant__r.Monthly_Income__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <precision>18</precision>
+    <scale>2</scale>
+    <type>Percent</type>
+</CustomField>

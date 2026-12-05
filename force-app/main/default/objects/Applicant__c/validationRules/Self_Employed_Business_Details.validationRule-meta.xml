@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Self_Employed_Business_Details</fullName>
+    <active>true</active>
+    <description>Self-employed underwriting depends on business vintage.</description>
+    <errorConditionFormula>AND(NOT($Setup.Automation_Settings__c.Bypass_Validation_Rules__c), RecordType.DeveloperName = &quot;Self_Employed&quot;, OR(ISBLANK(Business_Name__c), ISBLANK(Years_In_Business__c)))</errorConditionFormula>
+    <errorDisplayField>Business_Name__c</errorDisplayField>
+    <errorMessage>Business Name and Years in Business are required for self-employed applicants.</errorMessage>
+</ValidationRule>

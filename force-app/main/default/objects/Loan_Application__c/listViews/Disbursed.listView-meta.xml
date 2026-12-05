@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Disbursed</fullName>
+    <columns>NAME</columns>
+    <columns>Applicant__c</columns>
+    <columns>Loan_Product__c</columns>
+    <columns>Loan_Amount__c</columns>
+    <columns>EMI__c</columns>
+    <columns>Disbursement_Date__c</columns>
+    <columns>Branch__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Stage__c</field>
+        <operation>equals</operation>
+        <value>Disbursed</value>
+    </filters>
+    <label>Disbursed Loans</label>
+</ListView>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Branch Manager = Credit Officer access plus product catalogue maintenance.</description>
+    <label>Branch Manager</label>
+    <permissionSets>Credit_Officer</permissionSets>
+    <permissionSets>Loan_Product_Manager</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

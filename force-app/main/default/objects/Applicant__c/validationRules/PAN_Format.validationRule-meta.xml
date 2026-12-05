@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PAN_Format</fullName>
+    <active>true</active>
+    <description>Income-tax PAN format check, so KYC does not fail later at bureau pull.</description>
+    <errorConditionFormula>AND(NOT($Setup.Automation_Settings__c.Bypass_Validation_Rules__c), NOT(REGEX(PAN__c, &quot;[A-Z]{5}[0-9]{4}[A-Z]{1}&quot;)))</errorConditionFormula>
+    <errorDisplayField>PAN__c</errorDisplayField>
+    <errorMessage>PAN must be 10 characters in the format ABCDE1234F (capital letters).</errorMessage>
+</ValidationRule>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Self_Employed</fullName>
+    <columns>NAME</columns>
+    <columns>Business_Name__c</columns>
+    <columns>Years_In_Business__c</columns>
+    <columns>City__c</columns>
+    <columns>Monthly_Income__c</columns>
+    <columns>Credit_Score__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Applicant__c.Self_Employed</value>
+    </filters>
+    <label>Self-Employed Customers</label>
+</ListView>

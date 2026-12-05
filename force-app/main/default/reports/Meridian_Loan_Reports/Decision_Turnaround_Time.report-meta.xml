@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <buckets>
+        <bucketType>number</bucketType>
+        <developerName>BucketField_TAT</developerName>
+        <masterLabel>Turnaround Band</masterLabel>
+        <nullTreatment>z</nullTreatment>
+        <sourceColumnName>Loan_Application__c$Days_To_Decision__c</sourceColumnName>
+        <useOther>false</useOther>
+        <values>
+            <sourceValues>
+                <to>2</to>
+            </sourceValues>
+            <value>Fast (0-2 days)</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>2</from>
+                <to>5</to>
+            </sourceValues>
+            <value>Standard (3-5 days)</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>5</from>
+            </sourceValues>
+            <value>Slow (over 5 days)</value>
+        </values>
+    </buckets>
+    <columns>
+        <field>Loan_Application__c$Name</field>
+    </columns>
+    <columns>
+        <field>Loan_Application__c$Submitted_Date__c</field>
+    </columns>
+    <columns>
+        <field>Loan_Application__c$Decision_Date__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Average</aggregateTypes>
+        <aggregateTypes>Maximum</aggregateTypes>
+        <field>Loan_Application__c$Days_To_Decision__c</field>
+    </columns>
+    <description>How fast do we decide after an application is submitted for review (by branch, in TAT bands)?</description>
+    <filter>
+        <criteriaItems>
+            <column>Loan_Application__c$Decision_Date__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value></value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Loan_Application__c$Submitted_Date__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value></value>
+        </criteriaItems>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Loan_Application__c$Branch__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>BucketField_TAT</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Decision Turnaround Time</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Meridian_Loan_Applications__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Loan_Application__c$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>High_Value_Loans_To_Risk</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Loans above 10 lakh are visible (read-only) to the central risk team for portfolio monitoring.</description>
+        <label>High Value Loans to Risk</label>
+        <sharedTo>
+            <role>Risk_Analyst</role>
+        </sharedTo>
+        <criteriaItems>
+            <field>High_Value_Loan__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Self-Employed</label>
+    <protected>false</protected>
+    <values><field>Min_Credit_Score__c</field><value xsi:type="xsd:double">750</value></values>
+    <values><field>Review_Credit_Score__c</field><value xsi:type="xsd:double">680</value></values>
+    <values><field>Max_EMI_Ratio__c</field><value xsi:type="xsd:double">40</value></values>
+    <values><field>Min_Age__c</field><value xsi:type="xsd:double">25</value></values>
+    <values><field>Max_Age__c</field><value xsi:type="xsd:double">65</value></values>
+    <values><field>Min_Monthly_Income__c</field><value xsi:type="xsd:double">40000</value></values>
+    <values><field>Min_Years_In_Business__c</field><value xsi:type="xsd:double">3</value></values>
+</CustomMetadata>

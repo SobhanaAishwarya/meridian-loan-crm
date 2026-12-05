@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>Branch_Applicants_To_Risk</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Risk analysts need applicant profiles (income, bureau score) to assess the loans shared with them.</description>
+        <label>Branch Applicants to Risk</label>
+        <sharedTo>
+            <role>Risk_Analyst</role>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinates>Branch_Manager</roleAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

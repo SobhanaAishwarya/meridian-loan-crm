@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>Set_Stage_Approved</fullName>
+        <description>Final approval: move to Approved (trigger stamps Decision Date and creates the disbursement task).</description>
+        <field>Stage__c</field>
+        <literalValue>Approved</literalValue>
+        <name>Set Stage Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Stage_Documents_Pending</fullName>
+        <description>Recall: return the application to the branch.</description>
+        <field>Stage__c</field>
+        <literalValue>Documents Pending</literalValue>
+        <name>Set Stage Documents Pending</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Stage_Rejected</fullName>
+        <description>Final rejection.</description>
+        <field>Stage__c</field>
+        <literalValue>Rejected</literalValue>
+        <name>Set Stage Rejected</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Stage_Under_Review</fullName>
+        <description>On submission: trigger re-checks documents and eligibility before review starts.</description>
+        <field>Stage__c</field>
+        <literalValue>Under Review</literalValue>
+        <name>Set Stage Under Review</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Rejection_Reason_Committee</fullName>
+        <description>Reason recorded for rejection analytics; approver comments hold the detail.</description>
+        <field>Rejection_Reason__c</field>
+        <literalValue>Credit Committee Decision</literalValue>
+        <name>Set Rejection Reason Committee</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_Pending_With</fullName>
+        <description>Approval finished or recalled.</description>
+        <field>Pending_With__c</field>
+        <name>Clear Pending With</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Pending_With_Branch_Manager</fullName>
+        <description>Credit officer approved a loan above 10 lakh; now with the branch manager.</description>
+        <field>Pending_With__c</field>
+        <formula>&quot;Branch Manager&quot;</formula>
+        <name>Set Pending With Branch Manager</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Pending_With_Credit_Officer</fullName>
+        <description>Submitted: now with the credit officers.</description>
+        <field>Pending_With__c</field>
+        <formula>&quot;Credit Officer&quot;</formula>
+        <name>Set Pending With Credit Officer</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>

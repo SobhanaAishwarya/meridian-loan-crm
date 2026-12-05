@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Remarks_Required_On_Rejection</fullName>
+    <active>true</active>
+    <description>Clear feedback to applicant.</description>
+    <errorConditionFormula>AND(NOT($Setup.Automation_Settings__c.Bypass_Validation_Rules__c), ISPICKVAL(Status__c, &quot;Rejected&quot;), ISBLANK(Remarks__c))</errorConditionFormula>
+    <errorDisplayField>Remarks__c</errorDisplayField>
+    <errorMessage>Explain why the document was rejected so the applicant knows what to re-submit.</errorMessage>
+</ValidationRule>

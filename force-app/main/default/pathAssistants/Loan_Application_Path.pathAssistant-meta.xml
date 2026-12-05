@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Loan_Application__c</entityName>
+    <fieldName>Stage__c</fieldName>
+    <masterLabel>Loan Application Path</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Applicant__c</fieldNames>
+        <fieldNames>Loan_Product__c</fieldNames>
+        <fieldNames>Loan_Amount__c</fieldNames>
+        <fieldNames>Tenure_Months__c</fieldNames>
+        <info>&lt;p&gt;Capture the customer and the loan they need. Use the EMI calculator with the customer to agree an affordable amount. Check the Eligibility Status before moving on.&lt;/p&gt;</info>
+        <picklistValueName>Draft</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Verified_Documents__c</fieldNames>
+        <fieldNames>Total_Documents__c</fieldNames>
+        <fieldNames>Days_In_Stage__c</fieldNames>
+        <info>&lt;p&gt;A document checklist was created automatically. Collect originals, mark each document Received, then Verified. Reminders go out on day 3 and 5; on day 7 the application is escalated.&lt;/p&gt;</info>
+        <picklistValueName>Documents Pending</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Eligibility_Status__c</fieldNames>
+        <fieldNames>Eligibility_Score__c</fieldNames>
+        <fieldNames>EMI_To_Income_Ratio__c</fieldNames>
+        <info>&lt;p&gt;With the credit team. Credit officer approves every loan; the branch manager also approves loans above 10 lakh. The record is locked while in approval.&lt;/p&gt;</info>
+        <picklistValueName>Under Review</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Decision_Date__c</fieldNames>
+        <fieldNames>Disbursement_Date__c</fieldNames>
+        <info>&lt;p&gt;Collect the signed loan agreement and NACH mandate (a task was created for you), then enter the Disbursement Date and move to Disbursed.&lt;/p&gt;</info>
+        <picklistValueName>Approved</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Rejection_Reason__c</fieldNames>
+        <fieldNames>Decision_Date__c</fieldNames>
+        <info>&lt;p&gt;Send the rejection letter with the reason (task created). Under fair-practice rules the customer must be told why.&lt;/p&gt;</info>
+        <picklistValueName>Rejected</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Disbursement_Date__c</fieldNames>
+        <fieldNames>EMI__c</fieldNames>
+        <fieldNames>Total_Repayment__c</fieldNames>
+        <info>&lt;p&gt;Loan is live. EMI collection starts from next month via NACH.&lt;/p&gt;</info>
+        <picklistValueName>Disbursed</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Loan_Application__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>Loan applications with or without documents, to find where document collection is stuck.</description>
+    <join>
+        <outerJoin>true</outerJoin>
+        <relationship>Loan_Documents__r</relationship>
+    </join>
+    <label>Meridian Applications with Documents</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Loan_Application__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Branch__c</field>
+            <table>Loan_Application__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Stage__c</field>
+            <table>Loan_Application__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Days_In_Stage__c</field>
+            <table>Loan_Application__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>CreatedDate</field>
+            <table>Loan_Application__c</table>
+        </columns>
+        <masterLabel>Loan Application</masterLabel>
+    </sections>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Loan_Application__c.Loan_Documents__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Document_Type__c</field>
+            <table>Loan_Application__c.Loan_Documents__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Status__c</field>
+            <table>Loan_Application__c.Loan_Documents__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Verified_On__c</field>
+            <table>Loan_Application__c.Loan_Documents__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Remarks__c</field>
+            <table>Loan_Application__c.Loan_Documents__r</table>
+        </columns>
+        <masterLabel>Loan Documents</masterLabel>
+    </sections>
+</ReportType>

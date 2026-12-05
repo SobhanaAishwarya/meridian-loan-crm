@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Code__c</fullName>
+    <label>Product Code</label>
+    <inlineHelpText>Unique code used as the upsert key when products are loaded from the core banking system, e.g. PL-SAL-STD.</inlineHelpText>
+    <length>20</length>
+    <required>true</required>
+    <unique>true</unique>
+    <caseSensitive>false</caseSensitive>
+    <externalId>true</externalId>
+    <type>Text</type>
+</CustomField>
