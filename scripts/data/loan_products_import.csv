@@ -1,0 +1,4 @@
+Product_Code__c,Name,Interest_Rate__c,Min_Amount__c,Max_Amount__c,Max_Tenure_Months__c,Processing_Fee__c,Active__c
+PL-GOV-EMP,Government Employee Personal Loan,10.5,100000,3000000,84,0.5,TRUE
+PL-WOMEN-ENT,Women Entrepreneur Loan,12.25,100000,1500000,48,1,TRUE
+PL-MED-EXP,Medical Emergency Express Loan,11.75,25000,500000,36,0.5,TRUE

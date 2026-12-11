@@ -56,7 +56,7 @@ private class StaleApplicationBatchTest {
     @IsTest
     static void schedulesNightlyJob() {
         Test.startTest();
-        Id jobId = StaleApplicationBatch.scheduleNightly();
+        Id jobId = StaleApplicationBatch.scheduleNightly(StaleApplicationBatch.JOB_NAME + ' (test)');
         Test.stopTest();
         CronTrigger ct = [SELECT CronExpression FROM CronTrigger WHERE Id = :jobId];
         Assert.areEqual('0 0 1 * * ?', ct.CronExpression);

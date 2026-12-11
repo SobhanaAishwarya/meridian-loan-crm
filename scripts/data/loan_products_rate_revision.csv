@@ -1,0 +1,4 @@
+Product Code,Product Name,Interest Rate,Minimum Loan Amount,Maximum Loan Amount,Maximum Tenure (Months),Processing Fee %,Active
+PL-MED-EXP,Medical Emergency Express Loan,11.75,25000,500000,36,0.5,TRUE
+PL-EDU-PRO,Professional Upskilling Loan,10.99,50000,800000,48,1,TRUE
+PL-WED-FEST,Wedding Season Special,11.25,100000,1500000,60,0.75,TRUE

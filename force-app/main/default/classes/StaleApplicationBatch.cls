@@ -86,6 +86,12 @@ public with sharing class StaleApplicationBatch implements Database.Batchable<SO
     }
 
     public static Id scheduleNightly() {
-        return System.schedule(JOB_NAME, '0 0 1 * * ?', new StaleApplicationBatch());
+        return scheduleNightly(JOB_NAME);
+    }
+
+    // Job names are unique per org, so tests pass their own name to avoid clashing with the live nightly job.
+    @TestVisible
+    private static Id scheduleNightly(String jobName) {
+        return System.schedule(jobName, '0 0 1 * * ?', new StaleApplicationBatch());
     }
 }

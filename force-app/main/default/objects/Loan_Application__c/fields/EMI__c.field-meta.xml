@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>EMI__c</fullName>
     <label>Monthly EMI</label>
     <formula>IF(OR(ISBLANK(Tenure_Months__c), Tenure_Months__c = 0), 0,
  IF(Interest_Rate__c = 0, Loan_Amount__c / Tenure_Months__c,
-  Loan_Amount__c * (Interest_Rate__c / 12) * (1 + Interest_Rate__c / 12) ^ Tenure_Months__c
-  / ((1 + Interest_Rate__c / 12) ^ Tenure_Months__c - 1)))</formula>
+  Loan_Amount__c * (Interest_Rate__c / 12) * EXP(Tenure_Months__c * LN(1 + Interest_Rate__c / 12))
+  / (EXP(Tenure_Months__c * LN(1 + Interest_Rate__c / 12)) - 1)))</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <precision>18</precision>
     <scale>2</scale>
